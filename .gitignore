@@ -1,0 +1,7 @@
+__pycache__/
+chroma_db/
+*.png
+venv/
+venv2/
+.pytest_cache/
+.env
