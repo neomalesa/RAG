@@ -1,8 +1,14 @@
 # RAG AI Assistant
 
-This project is a Retrieval-Augmented Generation (RAG) AI assistant that answers questions based on a student handbook. It parses a PDF, chunks the text, creates embeddings, stores them in ChromaDB, and uses Langchain with an LLM to generate precise answers to questions.
+## Project Outline
+This project implements a Retrieval-Augmented Generation (RAG) AI assistant specifically designed to answer questions based on a provided student handbook. 
 
-It exposes a REST API via FastAPI, designed for integration with automation tools like n8n.
+**What it is about:**
+1. **Document Processing**: It ingests a PDF document (`handbook.pdf`), extracts the text, and splits it into manageable chunks.
+2. **Vector Database**: It generates semantic embeddings using HuggingFace models and stores them efficiently in a ChromaDB vector database.
+3. **Intelligent Retrieval**: When a question is asked, it searches the database for the most relevant context.
+4. **LLM Generation**: It uses Langchain to pass the retrieved context to an LLM (like OpenAI's GPT-3.5) to synthesize a precise, accurate answer.
+5. **REST API**: It wraps this entire pipeline into a clean FastAPI REST application, making it easy to integrate with frontend applications or workflow automation tools like n8n.
 
 ## Features
 - **Part 1 (Processing):** Loads a PDF (`handbook.pdf`), splits into chunks, generates embeddings (`all-MiniLM-L6-v2`), and saves to Chroma DB.
